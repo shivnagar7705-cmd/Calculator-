@@ -1,0 +1,92 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Calculator Body with Drop Shadow -->
+    <path
+        android:fillColor="#151A22"
+        android:pathData="M34,22 C29,22 25,26 25,31 L25,79 C25,84 29,88 34,88 L74,88 C79,88 83,84 83,79 L83,31 C83,26 79,22 74,22 Z" />
+
+    <!-- Calculator Bezel / Inner Border -->
+    <path
+        android:fillColor="#242B38"
+        android:pathData="M34,23 L74,23 C78.4,23 82,26.6 82,31 L82,79 C82,83.4 78.4,87 74,87 L34,87 C29.6,87 26,83.4 26,79 L26,31 C26,26.6 29.6,23 34,23 Z" />
+
+    <!-- Screen Display Area -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M33,28 L75,28 C76.7,28 78,29.3 78,31 L78,41 C78,42.7 76.7,44 75,44 L33,44 C31.3,44 30,42.7 30,41 L30,31 C30,29.3 31.3,28 33,28 Z" />
+
+    <!-- Screen Display Number Graphic (42.0) -->
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M71,34 L73,34 L73,39 L71,39 Z M65,34 L68,34 L68,39 L65,39 Z M60,34 L62,34 L62,39 L60,39 Z" />
+
+    <!-- Keypad Row 1 -->
+    <!-- Clear button (Coral / Amber) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M32,48 C30.9,48 30,48.9 30,50 L30,53 C30,54.1 30.9,55 32,55 L38,55 C39.1,55 40,54.1 40,53 L40,50 C40,48.9 39.1,48 38,48 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M43,48 C41.9,48 41,48.9 41,50 L41,53 C41,54.1 41.9,55 43,55 L49,55 C50.1,55 51,54.1 51,53 L51,50 C51,48.9 50.1,48 49,48 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M54,48 C52.9,48 52,48.9 52,50 L52,53 C52,54.1 52.9,55 54,55 L60,55 C61.1,55 62,54.1 62,53 L62,50 C62,48.9 61.1,48 60,48 Z" />
+    <!-- Operator button ÷ (Vibrant Amber/Orange) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M65,48 C63.9,48 63,48.9 63,50 L63,53 C63,54.1 63.9,55 65,55 L76,55 C77.1,55 78,54.1 78,53 L78,50 C78,48.9 77.1,48 76,48 Z" />
+
+    <!-- Keypad Row 2 -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M32,58 C30.9,58 30,58.9 30,60 L30,63 C30,64.1 30.9,65 32,65 L38,65 C39.1,65 40,64.1 40,63 L40,60 C40,58.9 39.1,58 38,58 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M43,58 C41.9,58 41,58.9 41,60 L41,63 C41,64.1 41.9,65 43,65 L49,65 C50.1,65 51,64.1 51,63 L51,60 C51,58.9 50.1,58 49,58 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M54,58 C52.9,58 52,58.9 52,60 L52,63 C52,64.1 52.9,65 54,65 L60,65 C61.1,65 62,64.1 62,63 L62,60 C62,58.9 61.1,58 60,58 Z" />
+    <!-- Operator × -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M65,58 C63.9,58 63,58.9 63,60 L63,63 C63,64.1 63.9,65 65,65 L76,65 C77.1,65 78,64.1 78,63 L78,60 C78,58.9 77.1,58 76,58 Z" />
+
+    <!-- Keypad Row 3 -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M32,68 C30.9,68 30,68.9 30,70 L30,73 C30,74.1 30.9,75 32,75 L38,75 C39.1,75 40,74.1 40,73 L40,70 C40,68.9 39.1,68 38,68 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M43,68 C41.9,68 41,68.9 41,70 L41,73 C41,74.1 41.9,75 43,75 L49,75 C50.1,75 51,74.1 51,73 L51,70 C51,68.9 50.1,68 49,68 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M54,68 C52.9,68 52,68.9 52,70 L52,73 C52,74.1 52.9,75 54,75 L60,75 C61.1,75 62,74.1 62,73 L62,70 C62,68.9 61.1,68 60,68 Z" />
+    <!-- Operator - -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M65,68 C63.9,68 63,68.9 63,70 L63,73 C63,74.1 63.9,75 65,75 L76,75 C77.1,75 78,74.1 78,73 L78,70 C78,68.9 77.1,68 76,68 Z" />
+
+    <!-- Keypad Row 4: 0, ., = (Equals button) -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M32,78 C30.9,78 30,78.9 30,80 L30,83 C30,84.1 30.9,85 32,85 L49,85 C50.1,85 51,84.1 51,83 L51,80 C51,78.9 50.1,78 49,78 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M54,78 C52.9,78 52,78.9 52,80 L52,83 C52,84.1 52.9,85 54,85 L60,85 C61.1,85 62,84.1 62,83 L62,80 C62,78.9 61.1,78 60,78 Z" />
+    <!-- Equals = (Vibrant Modern Cyan/Teal or Orange) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M65,78 C63.9,78 63,78.9 63,80 L63,83 C63,84.1 63.9,85 65,85 L76,85 C77.1,85 78,84.1 78,83 L78,80 C78,78.9 77.1,78 76,78 Z" />
+
+    <!-- Crisp glyphs inside buttons -->
+    <!-- Equals sign bars inside equals button -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,80 L73,80 L73,81 L68,81 Z M68,82.5 L73,82.5 L73,83.5 L68,83.5 Z" />
+
+</vector>
+
