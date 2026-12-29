@@ -90,14 +90,14 @@ fun PrivacyPolicyScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "Zero Data Collection Guarantee",
+                            text = "Privacy-First Calculations",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "ProCalc was engineered with an absolute privacy-first architecture. The application runs 100% locally on your Android device and does not require an Internet connection.",
+                        text = "ProCalc performs all calculations locally on your Android device. Your calculation history and preferences are never uploaded by the developer. ProCalc uses Google AdMob to display banner and interstitial ads.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -123,11 +123,35 @@ fun PrivacyPolicyScreen(
                     )
 
                     PrivacyItem(text = "No personal identifiers (Name, Email, Phone)")
-                    PrivacyItem(text = "No geographical location data")
+                    PrivacyItem(text = "No precise GPS location data")
                     PrivacyItem(text = "No access to Contacts or Call logs")
                     PrivacyItem(text = "No access to Camera, Photos, or Microphone")
-                    PrivacyItem(text = "No device hardware telemetry or unique IDs")
-                    PrivacyItem(text = "No third-party analytics or advertising SDKs")
+                    PrivacyItem(text = "Calculation history never leaves your device")
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "Advertising (Google AdMob)",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = "ProCalc displays ads served by Google AdMob using internet access (INTERNET and ACCESS_NETWORK_STATE permissions). Google may collect device identifiers (such as the Android Advertising ID), IP address, approximate location derived from IP, ad interaction data, and diagnostics to deliver and measure ads and prevent fraud. You can reset or delete your Advertising ID anytime in Android Settings → Google → Ads.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
 
@@ -149,7 +173,7 @@ fun PrivacyPolicyScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Your calculation history and settings (such as dark mode and vibration preferences) are stored strictly on your device in your sandboxed application storage using SQLite Room Database. You may clear your history at any time through the History or Settings screen.",
+                        text = "Your calculation history and settings (such as theme mode, default angle unit, and vibration preferences) are stored locally on your device in sandboxed app storage using SQLite Room and DataStore Preferences. You may clear your history at any time through the History or Settings screen.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -168,13 +192,13 @@ fun PrivacyPolicyScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Compliance",
+                        text = "Compliance & Contact",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "This policy is fully compliant with Google Play Developer Program Policies, GDPR, and California Consumer Privacy Act (CCPA).",
+                        text = "This policy aligns with Google Play Developer Program Policies, GDPR, and CCPA. For privacy inquiries, contact shivnagar7705@gmail.com.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -183,7 +207,7 @@ fun PrivacyPolicyScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Effective Date: January 1, 2026",
+                text = "Effective Date: December 28, 2026",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
             )

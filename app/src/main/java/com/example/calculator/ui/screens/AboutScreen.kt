@@ -144,8 +144,8 @@ fun AboutScreen(
 
                     FeatureRow(
                         icon = Icons.Default.Security,
-                        title = "100% Offline & Private",
-                        description = "Zero network access required. No analytics, tracking, or personal data collection."
+                        title = "Offline Calculations & Local History",
+                        description = "Core calculator features work offline and history stays on your device. Supported by Google AdMob ads."
                     )
 
                     FeatureRow(

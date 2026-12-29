@@ -1,5 +1,8 @@
 package com.example.calculator.ui.navigation
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -17,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -25,6 +29,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.R
+import com.example.calculator.ads.BannerAdBar
+import com.example.calculator.ads.InterstitialAdManager
 import com.example.calculator.ui.CalculatorViewModel
 import com.example.calculator.ui.screens.AboutScreen
 import com.example.calculator.ui.screens.HistoryScreen
@@ -49,19 +55,32 @@ val bottomNavItems = listOf(
     Screen.Settings
 )
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Composable
 fun ProCalcApp(
     viewModel: CalculatorViewModel,
+    interstitialAdManager: InterstitialAdManager? = null,
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val context = LocalContext.current
 
     val showBottomBar = currentRoute in bottomNavItems.map { it.route }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        topBar = {
+            if (showBottomBar) {
+                BannerAdBar()
+            }
+        },
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar(
@@ -82,12 +101,22 @@ fun ProCalcApp(
                             modifier = Modifier.testTag("nav_item_${screen.route}"),
                             onClick = {
                                 if (currentRoute != screen.route) {
-                                    navController.navigate(screen.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
+                                    val navigateAction = {
+                                        navController.navigate(screen.route) {
+                                            popUpTo(navController.graph.findStartDestination().id) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
                                         }
-                                        launchSingleTop = true
-                                        restoreState = true
+                                    }
+                                    if (interstitialAdManager != null) {
+                                        interstitialAdManager.onScreenTransition(
+                                            activity = context.findActivity(),
+                                            onComplete = navigateAction
+                                        )
+                                    } else {
+                                        navigateAction()
                                     }
                                 }
                             }
