@@ -61,7 +61,8 @@ jobs:
           fi
 
       - name: Build Debug APK
-        run: "$GRADLE_CMD" :app:assembleDebug --stacktrace
+        run: |
+          "$GRADLE_CMD" :app:assembleDebug --stacktrace
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v6
@@ -103,7 +104,8 @@ jobs:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: "$GRADLE_CMD" :app:bundleRelease --stacktrace
+        run: |
+          "$GRADLE_CMD" :app:bundleRelease --stacktrace
 
       - name: Upload Release AAB artifact
         uses: actions/upload-artifact@v6
@@ -115,4 +117,5 @@ jobs:
 
       - name: Clean up temporary keystores
         if: always()
-        run: rm -f "${{ github.workspace }}/my-upload-key.jks" "${{ github.workspace }}/debug.keystore"
+        run: |
+          rm -f "${{ github.workspace }}/my-upload-key.jks" "${{ github.workspace }}/debug.keystore"
